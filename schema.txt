@@ -1,0 +1,38 @@
+-- Tabela de Instituicao (Relacionamento 1:N com Unidade)
+CREATE TABLE instituicao (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL
+);
+
+-- Tabela de Municipio (Relacionamento N:M com Unidade)
+CREATE TABLE municipio (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
+);
+
+-- Tabela de Unidade de Conservacao
+.e    id SERIAL PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    data_criacao DATE NOT NULL,
+    descricao TEXT,
+    imagem_url TEXT,
+    instituicao_id INTEGER REFERENCES instituicao(id)
+);
+
+-- Tabela Associativa para Municípios (N:M)
+CREATE TABLE unidade_municipio (
+    unidade_id INTEGER REFERENCES unidade_conservacao(id),
+    municipio_id INTEGER REFERENCES municipio(id),
+    PRIMARY KEY (unidade_id, municipio_id)
+);
+
+-- Tabela de Comunicacao (Relacionamento 1:N com Unidade)
+CREATE TABLE comunicacao (
+    id SERIAL PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    descricao_detalhada TEXT NOT NULL,
+    data_hora_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    email_comunicante VARCHAR(255) NOT NULL,
+    status INTEGER DEFAULT 0, -- 0: em analise (padrao), 1: analisada
+    unidade_id INTEGER REFERENCES unidade_conservacao(id)
+);
